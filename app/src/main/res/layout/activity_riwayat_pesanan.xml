@@ -2,8 +2,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA"
-    android:fillViewport="true">
+    android:background="#F8F6F1"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,77 +12,142 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Judul -->
-        <TextView
+        <!-- HEADER -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="RIWAYAT PESANAN"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#17324D"
-            android:gravity="center"
-            android:layout_marginTop="20dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Daftar pesanan restoran terbaru"
-            android:textSize="14sp"
-            android:textColor="#777777"
-            android:gravity="center"
+            android:orientation="vertical"
+            android:background="#29352F"
+            android:padding="22dp"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="26dp">
 
-        <!-- Tombol refresh -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ORDER MANAGEMENT"
+                android:textColor="#E9C7A9"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Riwayat Pesanan"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pantau seluruh aktivitas pesanan restoran."
+                android:textColor="#E1DED7"
+                android:textSize="13sp"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+
+        <!-- JUDUL DAFTAR -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daftar Pesanan"
+            android:textColor="#29352F"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lihat dan kelola pesanan pelanggan."
+            android:textColor="#93877A"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- REFRESH -->
         <Button
             android:id="@+id/btnRefreshRiwayat"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Muat Ulang Riwayat"/>
+            android:layout_height="52dp"
+            android:text="Muat Ulang Riwayat"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#A95632"
+            android:elevation="2dp"/>
 
-        <!-- Loading -->
+        <!-- LOADING -->
         <ProgressBar
             android:id="@+id/progressRiwayat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:visibility="gone"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="20dp"/>
 
-        <!-- Pesan -->
+        <!-- PESAN -->
         <TextView
             android:id="@+id/tvPesanRiwayat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Memuat riwayat pesanan..."
-            android:textColor="#777777"
+            android:textColor="#93877A"
+            android:textSize="13sp"
             android:gravity="center"
-            android:padding="12dp"/>
+            android:padding="14dp"/>
 
-        <!-- Daftar pesanan -->
+        <!-- DAFTAR PESANAN DINAMIS -->
         <LinearLayout
             android:id="@+id/containerRiwayat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
 
-        <!-- Pagination -->
+        <!-- PAGINATION -->
         <Button
             android:id="@+id/btnMuatBerikutnya"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:text="Muat Pesanan Berikutnya"
+            android:textColor="#29352F"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#E9E1D5"
             android:layout_marginTop="12dp"
-            android:visibility="gone"/>
+            android:visibility="gone"
+            android:elevation="0dp"/>
 
-        <!-- Kembali -->
+        <!-- KEMBALI -->
         <Button
             android:id="@+id/btnKembaliRiwayat"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="54dp"
             android:text="Kembali ke Menu"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="20dp"/>
+            android:textColor="#29352F"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#E9E1D5"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"
+            android:elevation="0dp"/>
+
+        <!-- FOOTER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RESTAURANT MANAGEMENT SYSTEM"
+            android:textColor="#A69B8E"
+            android:textSize="10sp"
+            android:gravity="center"
+            android:letterSpacing="0.10"
+            android:padding="10dp"/>
 
     </LinearLayout>
 

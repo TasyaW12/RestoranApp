@@ -16,7 +16,10 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
 import android.content.Intent
-
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
 class MainActivity : AppCompatActivity() {
 
     // Komponen halaman utama
@@ -122,6 +125,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Menampilkan daftar menu dari API
+
     private fun tampilkanMenu(
         daftarMenu: List<com.example.restoranapp.data.model.MenuItem>
     ) {
@@ -134,38 +138,116 @@ class MainActivity : AppCompatActivity() {
 
         for (makanan in daftarMenu) {
 
-            val itemView = TextView(this).apply {
+            // KARTU MENU
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(18), dp(16), dp(18), dp(16))
 
-                text = "${makanan.namaMakanan}\n" +
-                        "Kode: ${makanan.kodeMakanan}\n" +
-                        "Harga: ${formatRupiah.format(makanan.hargaRupiah)}"
+                background = GradientDrawable().apply {
+                    setColor(Color.WHITE)
+                    cornerRadius = dp(16).toFloat()
+                    setStroke(dp(1), Color.parseColor("#EEE7DE"))
+                }
 
-                textSize = 16f
-
-                setTextColor(
-                    android.graphics.Color.BLACK
-                )
-
-                setPadding(24, 24, 24, 24)
-
-                setBackgroundColor(
-                    android.graphics.Color.WHITE
-                )
-
-                elevation = 4f
-
-                // Jarak antar menu
-                val params = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-
-                params.setMargins(0, 0, 0, 16)
-
-                layoutParams = params
+                elevation = dp(3).toFloat()
             }
 
-            menuContainer.addView(itemView)
+            // BARIS ATAS: NAMA DAN KODE MENU
+            val header = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+
+            // NAMA MAKANAN
+            val namaMenu = TextView(this).apply {
+                text = makanan.namaMakanan
+                textSize = 17f
+                setTextColor(Color.parseColor("#29352F"))
+                setTypeface(null, Typeface.BOLD)
+
+                layoutParams = LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    1f
+                )
+            }
+
+            // LABEL KODE MENU
+            val kodeMenu = TextView(this).apply {
+                text = makanan.kodeMakanan
+                textSize = 11f
+                setTextColor(Color.parseColor("#A95632"))
+                setTypeface(null, Typeface.BOLD)
+
+                setPadding(
+                    dp(10),
+                    dp(6),
+                    dp(10),
+                    dp(6)
+                )
+
+                background = GradientDrawable().apply {
+                    setColor(Color.parseColor("#F5E9DF"))
+                    cornerRadius = dp(8).toFloat()
+                }
+            }
+
+            header.addView(namaMenu)
+            header.addView(kodeMenu)
+
+            // LABEL HARGA
+            val labelHarga = TextView(this).apply {
+                text = "HARGA"
+                textSize = 10f
+                setTextColor(Color.parseColor("#93877A"))
+                setTypeface(null, Typeface.BOLD)
+                letterSpacing = 0.12f
+
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    topMargin = dp(14)
+                }
+            }
+
+            // NOMINAL HARGA
+            val hargaMenu = TextView(this).apply {
+                text = formatRupiah.format(makanan.hargaRupiah)
+                textSize = 18f
+                setTextColor(Color.parseColor("#A95632"))
+                setTypeface(null, Typeface.BOLD)
+
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    topMargin = dp(3)
+                }
+            }
+
+            // SUSUN KOMPONEN KARTU
+            card.addView(header)
+            card.addView(labelHarga)
+            card.addView(hargaMenu)
+
+            // JARAK ANTARKARTU
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                bottomMargin = dp(12)
+            }
+
+            card.layoutParams = params
+
+            menuContainer.addView(card)
         }
     }
+
+    // Mengubah satuan dp menjadi pixel
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
 }

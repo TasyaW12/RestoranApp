@@ -2,8 +2,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA"
-    android:fillViewport="true">
+    android:background="#F8F6F1"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,57 +12,111 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
+        <!-- HEADER -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="STATISTIK HARIAN"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#17324D"
-            android:gravity="center"
-            android:layout_marginTop="20dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Ringkasan aktivitas pesanan restoran"
-            android:textSize="14sp"
-            android:textColor="#777777"
-            android:gravity="center"
+            android:orientation="vertical"
+            android:background="#29352F"
+            android:padding="22dp"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="26dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RESTAURANT ANALYTICS"
+                android:textColor="#E9C7A9"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Statistik Harian"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pantau performa dan aktivitas pesanan restoran."
+                android:textColor="#E1DED7"
+                android:textSize="13sp"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
 
         <!-- PILIH TANGGAL -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pilih Tanggal"
-            android:textColor="#17324D"
-            android:textSize="17sp"
+            android:text="Periode Statistik"
+            android:textColor="#29352F"
+            android:textSize="20sp"
             android:textStyle="bold"/>
 
-        <Button
-            android:id="@+id/btnPilihTanggal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Pilih Tanggal"/>
-
         <TextView
-            android:id="@+id/tvTanggalTerpilih"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Belum ada tanggal dipilih"
-            android:textColor="#777777"
-            android:gravity="center"
-            android:padding="8dp"/>
+            android:text="Pilih tanggal untuk melihat ringkasan pesanan."
+            android:textColor="#93877A"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"/>
 
-        <Button
-            android:id="@+id/btnTampilkanStatistik"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tampilkan Statistik"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="20dp"/>
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tanggal Statistik"
+                android:textColor="#29352F"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnPilihTanggal"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Pilih Tanggal"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:backgroundTint="#A95632"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:id="@+id/tvTanggalTerpilih"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Belum ada tanggal dipilih"
+                android:textColor="#93877A"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:padding="12dp"/>
+
+            <Button
+                android:id="@+id/btnTampilkanStatistik"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Tampilkan Statistik"
+                android:textColor="#29352F"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:backgroundTint="#E9E1D5"/>
+
+        </LinearLayout>
 
         <!-- LOADING -->
         <ProgressBar
@@ -69,115 +124,186 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:visibility="gone"/>
+            android:visibility="gone"
+            android:layout_marginTop="18dp"/>
 
+        <!-- PESAN -->
         <TextView
             android:id="@+id/tvPesanStatistik"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text=""
-            android:textColor="#777777"
+            android:textColor="#93877A"
+            android:textSize="13sp"
             android:gravity="center"
-            android:padding="8dp"/>
+            android:padding="10dp"/>
 
         <!-- TOTAL PESANAN -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Total Pesanan"
-            android:textColor="#17324D"
+            android:text="Ringkasan Pesanan"
+            android:textColor="#29352F"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:textSize="17sp"/>
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="12dp"/>
 
-        <TextView
-            android:id="@+id/tvTotalPesanan"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="0"
-            android:textColor="#17324D"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:padding="12dp"
-            android:background="#FFFFFF"/>
+            android:orientation="vertical"
+            android:background="#29352F"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TOTAL PESANAN"
+                android:textColor="#E9C7A9"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"/>
+
+            <TextView
+                android:id="@+id/tvTotalPesanan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="38sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
 
         <!-- STATUS PESANAN -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Rincian Status Pesanan"
-            android:textColor="#17324D"
+            android:textColor="#29352F"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:textSize="19sp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:layout_marginBottom="12dp"/>
 
+        <!-- BARU -->
         <TextView
             android:id="@+id/tvJumlahBaru"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Baru: 0"
-            android:padding="14dp"
-            android:background="#FFFFFF"
-            android:textSize="16sp"/>
+            android:textColor="#A95632"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="17dp"
+            android:background="#FFFFFF"/>
 
+        <!-- DIPROSES -->
         <TextView
             android:id="@+id/tvJumlahDiproses"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Diproses: 0"
-            android:padding="14dp"
-            android:background="#FFFFFF"
+            android:textColor="#9A762C"
             android:textSize="16sp"
-            android:layout_marginTop="8dp"/>
+            android:textStyle="bold"
+            android:padding="17dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp"/>
 
+        <!-- SELESAI -->
         <TextView
             android:id="@+id/tvJumlahSelesai"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Selesai: 0"
-            android:padding="14dp"
-            android:background="#FFFFFF"
+            android:textColor="#527B59"
             android:textSize="16sp"
-            android:layout_marginTop="8dp"/>
+            android:textStyle="bold"
+            android:padding="17dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp"/>
 
+        <!-- DIBATALKAN -->
         <TextView
             android:id="@+id/tvJumlahDibatalkan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Dibatalkan: 0"
-            android:padding="14dp"
-            android:background="#FFFFFF"
+            android:textColor="#A64F4F"
             android:textSize="16sp"
-            android:layout_marginTop="8dp"/>
+            android:textStyle="bold"
+            android:padding="17dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="10dp"/>
 
         <!-- NILAI PESANAN SELESAI -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Nilai Pesanan Selesai"
-            android:textColor="#17324D"
-            android:textSize="17sp"
+            android:textColor="#29352F"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="12dp"/>
 
-        <TextView
-            android:id="@+id/tvNilaiPesananSelesai"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Rp0"
-            android:textColor="#16834A"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:padding="14dp"
-            android:background="#FFFFFF"/>
+            android:orientation="vertical"
+            android:background="#E9E1D5"
+            android:padding="20dp">
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TOTAL NILAI PESANAN SELESAI"
+                android:textColor="#82786D"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+            <TextView
+                android:id="@+id/tvNilaiPesananSelesai"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rp0"
+                android:textColor="#A95632"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+        <!-- KEMBALI -->
         <Button
             android:id="@+id/btnKembaliStatistik"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="54dp"
             android:text="Kembali ke Menu"
+            android:textColor="#29352F"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#E9E1D5"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginBottom="20dp"
+            android:elevation="0dp"/>
+
+        <!-- FOOTER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RESTAURANT MANAGEMENT SYSTEM"
+            android:textColor="#A69B8E"
+            android:textSize="10sp"
+            android:gravity="center"
+            android:letterSpacing="0.10"
+            android:padding="10dp"/>
 
     </LinearLayout>
+
 </ScrollView>

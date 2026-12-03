@@ -20,7 +20,9 @@ import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.widget.ScrollView
 class RiwayatPesananActivity : AppCompatActivity() {
 
     private lateinit var btnRefresh: Button
@@ -260,6 +262,7 @@ class RiwayatPesananActivity : AppCompatActivity() {
 
     // Mengambil detail pesanan dari API
 
+
     private fun lihatDetail(id: String) {
 
         lifecycleScope.launch {
@@ -277,65 +280,233 @@ class RiwayatPesananActivity : AppCompatActivity() {
                     if (detail != null) {
 
                         val rupiah = java.text.NumberFormat
-                            .getCurrencyInstance(
-                                java.util.Locale("id", "ID")
-                            )
+                            .getCurrencyInstance(java.util.Locale("id", "ID"))
 
-                        val isiDetail = buildString {
+                        // WARNA TEMA
+                        val hijau = Color.parseColor("#29352F")
+                        val cream = Color.parseColor("#F8F6F1")
+                        val terracotta = Color.parseColor("#A95632")
+                        val abu = Color.parseColor("#93877A")
 
-                            append("Nomor Meja: ${detail.nomorMeja}\n")
-                            append("Status: ${detail.status.uppercase()}\n")
-                            append("Dibuat: ${formatTanggal(detail.dibuatPada)}\n")
-
-                            append("\n========== DAFTAR MENU ==========\n\n")
-
-                            detail.items.forEachIndexed { index, item ->
-
-                                append("${index + 1}. ${item.namaMakanan}\n")
-                                append("Kode: ${item.kodeMakanan}\n")
-                                append("Harga: ${rupiah.format(item.hargaSatuanRupiah)}\n")
-                                append("Jumlah: ${item.jumlahPorsi} porsi\n")
-                                append("Subtotal: ${rupiah.format(item.subtotalRupiah)}\n\n")
-                            }
-
-                            append("===============================\n")
-                            append("TOTAL: ${rupiah.format(detail.totalRupiah)}")
+                        // KONTEN DIALOG
+                        val content = LinearLayout(this@RiwayatPesananActivity).apply {
+                            orientation = LinearLayout.VERTICAL
+                            setPadding(dp(20), dp(18), dp(20), dp(18))
+                            setBackgroundColor(Color.WHITE)
                         }
 
+                        // JUDUL
+                        val tvJudul = TextView(this@RiwayatPesananActivity).apply {
+                            text = "Pesanan #${detail.id}"
+                            textSize = 23f
+                            setTextColor(hijau)
+                            setTypeface(null, Typeface.BOLD)
+                        }
 
-                        val dialog = AlertDialog.Builder(this@RiwayatPesananActivity)
-                            .setTitle("Detail Pesanan #${detail.id}")
-                            .setMessage(isiDetail)
+                        content.addView(tvJudul)
+
+                        // INFORMASI PESANAN
+                        val info = LinearLayout(this@RiwayatPesananActivity).apply {
+                            orientation = LinearLayout.VERTICAL
+                            setPadding(0, dp(14), 0, dp(14))
+                        }
+
+                        fun tambahInfo(label: String, nilai: String) {
+                            val tv = TextView(this@RiwayatPesananActivity).apply {
+                                text = "$label: $nilai"
+                                textSize = 14f
+                                setTextColor(hijau)
+                                setPadding(0, dp(4), 0, dp(4))
+                            }
+                            info.addView(tv)
+                        }
+
+                        tambahInfo("Nomor Meja", detail.nomorMeja.toString())
+                        tambahInfo("Status", detail.status.uppercase())
+                        tambahInfo("Dibuat", formatTanggal(detail.dibuatPada))
+
+                        content.addView(info)
+
+                        // GARIS PEMISAH
+                        val garis = View(this@RiwayatPesananActivity).apply {
+                            setBackgroundColor(Color.parseColor("#EEE7DE"))
+                        }
+
+                        content.addView(
+                            garis,
+                            LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                dp(1)
+                            )
+                        )
+
+                        // JUDUL DAFTAR MENU
+                        val tvMenu = TextView(this@RiwayatPesananActivity).apply {
+                            text = "Daftar Menu"
+                            textSize = 18f
+                            setTextColor(hijau)
+                            setTypeface(null, Typeface.BOLD)
+                            setPadding(0, dp(16), 0, dp(12))
+                        }
+
+                        content.addView(tvMenu)
+
+                        // KARTU SETIAP MENU
+                        detail.items.forEach { item ->
+
+                            val kartuMenu = LinearLayout(
+                                this@RiwayatPesananActivity
+                            ).apply {
+                                orientation = LinearLayout.VERTICAL
+                                setPadding(dp(14), dp(12), dp(14), dp(12))
+
+                                background = GradientDrawable().apply {
+                                    setColor(cream)
+                                    cornerRadius = dp(12).toFloat()
+                                }
+                            }
+
+                            val nama = TextView(this@RiwayatPesananActivity).apply {
+                                text = item.namaMakanan
+                                textSize = 16f
+                                setTextColor(hijau)
+                                setTypeface(null, Typeface.BOLD)
+                            }
+
+                            val kode = TextView(this@RiwayatPesananActivity).apply {
+                                text = "Kode: ${item.kodeMakanan}"
+                                textSize = 12f
+                                setTextColor(abu)
+                                setPadding(0, dp(5), 0, dp(8))
+                            }
+
+                            val harga = TextView(this@RiwayatPesananActivity).apply {
+                                text = "Harga satuan: ${rupiah.format(item.hargaSatuanRupiah)}"
+                                textSize = 13f
+                                setTextColor(hijau)
+                            }
+
+                            val jumlah = TextView(this@RiwayatPesananActivity).apply {
+                                text = "Jumlah: ${item.jumlahPorsi} porsi"
+                                textSize = 13f
+                                setTextColor(hijau)
+                                setPadding(0, dp(4), 0, dp(4))
+                            }
+
+                            val subtotal = TextView(this@RiwayatPesananActivity).apply {
+                                text = "Subtotal: ${rupiah.format(item.subtotalRupiah)}"
+                                textSize = 14f
+                                setTextColor(terracotta)
+                                setTypeface(null, Typeface.BOLD)
+                            }
+
+                            kartuMenu.addView(nama)
+                            kartuMenu.addView(kode)
+                            kartuMenu.addView(harga)
+                            kartuMenu.addView(jumlah)
+                            kartuMenu.addView(subtotal)
+
+                            val params = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply {
+                                bottomMargin = dp(10)
+                            }
+
+                            content.addView(kartuMenu, params)
+                        }
+
+                        // RINGKASAN TOTAL
+                        val ringkasan = LinearLayout(
+                            this@RiwayatPesananActivity
+                        ).apply {
+                            orientation = LinearLayout.VERTICAL
+                            setPadding(dp(16), dp(14), dp(16), dp(14))
+
+                            background = GradientDrawable().apply {
+                                setColor(hijau)
+                                cornerRadius = dp(12).toFloat()
+                            }
+                        }
+
+                        val labelTotal = TextView(this@RiwayatPesananActivity).apply {
+                            text = "TOTAL PESANAN"
+                            textSize = 11f
+                            setTextColor(Color.parseColor("#E9C7A9"))
+                            setTypeface(null, Typeface.BOLD)
+                        }
+
+                        val nilaiTotal = TextView(this@RiwayatPesananActivity).apply {
+                            text = rupiah.format(detail.totalRupiah)
+                            textSize = 23f
+                            setTextColor(Color.WHITE)
+                            setTypeface(null, Typeface.BOLD)
+                            setPadding(0, dp(5), 0, 0)
+                        }
+
+                        ringkasan.addView(labelTotal)
+                        ringkasan.addView(nilaiTotal)
+                        content.addView(ringkasan)
+
+                        // SCROLL VIEW
+                        val scrollView = ScrollView(
+                            this@RiwayatPesananActivity
+                        ).apply {
+                            addView(content)
+                            isFillViewport = true
+                        }
+
+                        // DIALOG DAN TOMBOL AKSI
+                        val builder = AlertDialog.Builder(
+                            this@RiwayatPesananActivity
+                        ).setView(scrollView)
 
                         when (detail.status) {
 
                             "baru" -> {
-                                dialog.setPositiveButton("Proses Pesanan") { _, _ ->
+                                builder.setPositiveButton("Proses Pesanan") { _, _ ->
                                     konfirmasiUbahStatus(detail.id, "diproses")
                                 }
 
-                                dialog.setNegativeButton("Batalkan Pesanan") { _, _ ->
+                                builder.setNegativeButton("Batalkan") { _, _ ->
                                     konfirmasiUbahStatus(detail.id, "dibatalkan")
                                 }
 
-                                dialog.setNeutralButton("Tutup", null)
+                                builder.setNeutralButton("Tutup", null)
                             }
 
                             "diproses" -> {
-                                dialog.setPositiveButton("Selesaikan Pesanan") { _, _ ->
+                                builder.setPositiveButton("Selesaikan") { _, _ ->
                                     konfirmasiUbahStatus(detail.id, "selesai")
                                 }
 
-                                dialog.setNegativeButton("Tutup", null)
+                                builder.setNegativeButton("Tutup", null)
                             }
 
                             else -> {
-                                dialog.setPositiveButton("Tutup", null)
+                                builder.setPositiveButton("Tutup", null)
                             }
                         }
 
+                        val dialog = builder.create()
                         dialog.show()
 
+                        // WARNA TOMBOL DIALOG
+                        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                            ?.setTextColor(terracotta)
+
+                        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                            ?.setTextColor(abu)
+
+                        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
+                            ?.setTextColor(hijau)
+
+                        dialog.window?.setBackgroundDrawable(
+                            GradientDrawable().apply {
+                                setColor(Color.WHITE)
+                                cornerRadius = dp(18).toFloat()
+                            }
+                        )
 
                     } else {
 
@@ -365,6 +536,10 @@ class RiwayatPesananActivity : AppCompatActivity() {
             }
         }
     }
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
 
     private fun konfirmasiUbahStatus(
         id: String,

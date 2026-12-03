@@ -23,6 +23,9 @@ import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
 import java.util.UUID
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 
 class PesananBaruActivity : AppCompatActivity() {
 
@@ -139,14 +142,91 @@ class PesananBaruActivity : AppCompatActivity() {
 
             val tvHarga = TextView(this).apply {
                 text = formatRupiah.format(menu.hargaRupiah)
-                textSize = 15f
+                textSize = 16f
+
+                setTextColor(Color.parseColor("#A95632"))
+                setTypeface(null, Typeface.BOLD)
             }
 
+            // INPUT JUMLAH
             val etJumlah = EditText(this).apply {
-                hint = "Jumlah porsi"
-                inputType =
-                    android.text.InputType.TYPE_CLASS_NUMBER
+                setText("0")
+                textSize = 17f
+                gravity = android.view.Gravity.CENTER
+                setTextColor(Color.parseColor("#29352F"))
+                inputType = android.text.InputType.TYPE_CLASS_NUMBER
                 setSingleLine()
+
+                layoutParams = LinearLayout.LayoutParams(
+                    dp(65),
+                    dp(44)
+                )
+            }
+
+            // TOMBOL MINUS
+            val btnMinus = TextView(this).apply {
+                text = "−"
+                textSize = 24f
+                gravity = android.view.Gravity.CENTER
+                setTextColor(Color.parseColor("#29352F"))
+
+                background = GradientDrawable().apply {
+                    setColor(Color.parseColor("#E9E1D5"))
+                    cornerRadius = dp(10).toFloat()
+                }
+
+                layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+            }
+
+// TOMBOL PLUS
+            val btnPlus = TextView(this).apply {
+                text = "+"
+                textSize = 24f
+                gravity = android.view.Gravity.CENTER
+                setTextColor(Color.WHITE)
+
+                background = GradientDrawable().apply {
+                    setColor(Color.parseColor("#A95632"))
+                    cornerRadius = dp(10).toFloat()
+                }
+
+                layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+            }
+
+// BARIS QUANTITY STEPPER
+            val quantityLayout = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setPadding(0, dp(8), 0, 0)
+
+                addView(btnMinus)
+                addView(etJumlah)
+                addView(btnPlus)
+            }
+            val tvLabelJumlah = TextView(this).apply {
+                text = "Jumlah Porsi"
+                textSize = 12f
+                setTextColor(Color.parseColor("#93877A"))
+                setTypeface(null, Typeface.BOLD)
+                setPadding(0, dp(10), 0, dp(4))
+            }
+
+// TOMBOL TAMBAH
+            btnPlus.setOnClickListener {
+                val jumlah = etJumlah.text.toString().toIntOrNull() ?: 0
+
+                if (jumlah < 999) {
+                    etJumlah.setText((jumlah + 1).toString())
+                }
+            }
+
+// TOMBOL KURANG
+            btnMinus.setOnClickListener {
+                val jumlah = etJumlah.text.toString().toIntOrNull() ?: 0
+
+                if (jumlah > 0) {
+                    etJumlah.setText((jumlah - 1).toString())
+                }
             }
 
             inputJumlah[kode] = etJumlah
@@ -173,7 +253,8 @@ class PesananBaruActivity : AppCompatActivity() {
 
             itemLayout.addView(tvNama)
             itemLayout.addView(tvHarga)
-            itemLayout.addView(etJumlah)
+            itemLayout.addView(tvLabelJumlah)
+            itemLayout.addView(quantityLayout)
 
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -184,6 +265,9 @@ class PesananBaruActivity : AppCompatActivity() {
 
             containerPilihanMenu.addView(itemLayout, params)
         }
+    }
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 
     // Menghitung total harga
@@ -327,7 +411,7 @@ class PesananBaruActivity : AppCompatActivity() {
                     etNomorMeja.text.clear()
 
                     inputJumlah.values.forEach {
-                        it.text.clear()
+                        it.setText("0")
                     }
 
                     hitungTotal()
