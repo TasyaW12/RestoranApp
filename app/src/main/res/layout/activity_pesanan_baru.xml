@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PESANAN BARU"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#17324D"
+            android:gravity="center"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Silakan pilih makanan dan masukkan jumlah porsi."
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- NOMOR MEJA -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nomor Meja"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#17324D"/>
+
+        <EditText
+            android:id="@+id/etNomorMeja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Masukkan nomor meja"
+            android:inputType="number"
+            android:maxLength="3"
+            android:padding="14dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- DAFTAR MAKANAN -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pilih Menu Makanan"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#17324D"
+            android:layout_marginBottom="12dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tvPesanMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Memuat daftar menu..."
+            android:textColor="#777777"
+            android:gravity="center"
+            android:padding="8dp"/>
+
+        <!-- MENU DINAMIS DARI API -->
+        <LinearLayout
+            android:id="@+id/containerPilihanMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- TOTAL -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Pesanan"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#17324D"
+            android:layout_marginTop="24dp"/>
+
+        <TextView
+            android:id="@+id/tvTotalPesanan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rp0"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#16834A"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- TOMBOL KIRIM -->
+        <Button
+            android:id="@+id/btnKirimPesanan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kirim Pesanan"/>
+
+        <Button
+            android:id="@+id/btnKembaliMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kembali ke Menu"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
