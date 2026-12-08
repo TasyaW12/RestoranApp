@@ -17,7 +17,6 @@ import retrofit2.http.Header
 import retrofit2.http.Query
 
 interface ApiService {
-
     // 1. Mengambil daftar menu makanan
     @GET("menu.php")
     suspend fun getMenu(): Response<MenuResponse>

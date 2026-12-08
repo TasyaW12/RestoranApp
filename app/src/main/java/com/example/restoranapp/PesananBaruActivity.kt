@@ -77,16 +77,13 @@ class PesananBaruActivity : AppCompatActivity() {
         progressMenu.visibility = View.VISIBLE
         tvPesanMenu.text = "Mengambil daftar menu..."
         tvPesanMenu.visibility = View.VISIBLE
-
         lifecycleScope.launch {
             try {
                 val response = withContext(Dispatchers.IO) {
                     RetrofitClient.apiService.getMenu()
                 }
-
                 if (response.isSuccessful) {
                     val data = response.body()?.data
-
                     if (data.isNullOrEmpty()) {
                         tvPesanMenu.text =
                             "Belum ada menu makanan tersedia."
@@ -98,7 +95,6 @@ class PesananBaruActivity : AppCompatActivity() {
 
                         tvPesanMenu.visibility = View.GONE
                     }
-
                 } else {
                     tvPesanMenu.text =
                         "Gagal mengambil menu: HTTP ${response.code()}"
@@ -115,14 +111,10 @@ class PesananBaruActivity : AppCompatActivity() {
 
     // Menampilkan daftar menu dan input jumlah
     private fun tampilkanPilihanMenu() {
-
         containerPilihanMenu.removeAllViews()
         inputJumlah.clear()
-
         for (menu in daftarMenu) {
-
             val kode = menu.kodeMakanan
-
             val itemLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(24, 20, 24, 20)
@@ -131,7 +123,6 @@ class PesananBaruActivity : AppCompatActivity() {
                 )
                 elevation = 4f
             }
-
             val tvNama = TextView(this).apply {
                 text = menu.namaMakanan
                 textSize = 18f
@@ -139,15 +130,12 @@ class PesananBaruActivity : AppCompatActivity() {
                     android.graphics.Color.rgb(23, 50, 77)
                 )
             }
-
             val tvHarga = TextView(this).apply {
                 text = formatRupiah.format(menu.hargaRupiah)
                 textSize = 16f
-
                 setTextColor(Color.parseColor("#A95632"))
                 setTypeface(null, Typeface.BOLD)
             }
-
             // INPUT JUMLAH
             val etJumlah = EditText(this).apply {
                 setText("0")
@@ -156,28 +144,23 @@ class PesananBaruActivity : AppCompatActivity() {
                 setTextColor(Color.parseColor("#29352F"))
                 inputType = android.text.InputType.TYPE_CLASS_NUMBER
                 setSingleLine()
-
                 layoutParams = LinearLayout.LayoutParams(
                     dp(65),
                     dp(44)
                 )
             }
-
             // TOMBOL MINUS
             val btnMinus = TextView(this).apply {
                 text = "−"
                 textSize = 24f
                 gravity = android.view.Gravity.CENTER
                 setTextColor(Color.parseColor("#29352F"))
-
                 background = GradientDrawable().apply {
                     setColor(Color.parseColor("#E9E1D5"))
                     cornerRadius = dp(10).toFloat()
                 }
-
                 layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
             }
-
 // TOMBOL PLUS
             val btnPlus = TextView(this).apply {
                 text = "+"
@@ -192,13 +175,11 @@ class PesananBaruActivity : AppCompatActivity() {
 
                 layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
             }
-
 // BARIS QUANTITY STEPPER
             val quantityLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = android.view.Gravity.CENTER_VERTICAL
                 setPadding(0, dp(8), 0, 0)
-
                 addView(btnMinus)
                 addView(etJumlah)
                 addView(btnPlus)
@@ -210,27 +191,21 @@ class PesananBaruActivity : AppCompatActivity() {
                 setTypeface(null, Typeface.BOLD)
                 setPadding(0, dp(10), 0, dp(4))
             }
-
 // TOMBOL TAMBAH
             btnPlus.setOnClickListener {
                 val jumlah = etJumlah.text.toString().toIntOrNull() ?: 0
-
                 if (jumlah < 999) {
                     etJumlah.setText((jumlah + 1).toString())
                 }
             }
-
 // TOMBOL KURANG
             btnMinus.setOnClickListener {
                 val jumlah = etJumlah.text.toString().toIntOrNull() ?: 0
-
                 if (jumlah > 0) {
                     etJumlah.setText((jumlah - 1).toString())
                 }
             }
-
             inputJumlah[kode] = etJumlah
-
             etJumlah.addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(
                     s: CharSequence?,
@@ -238,7 +213,6 @@ class PesananBaruActivity : AppCompatActivity() {
                     count: Int,
                     after: Int
                 ) {}
-
                 override fun onTextChanged(
                     s: CharSequence?,
                     start: Int,
@@ -247,22 +221,17 @@ class PesananBaruActivity : AppCompatActivity() {
                 ) {
                     hitungTotal()
                 }
-
                 override fun afterTextChanged(s: Editable?) {}
             })
-
             itemLayout.addView(tvNama)
             itemLayout.addView(tvHarga)
             itemLayout.addView(tvLabelJumlah)
             itemLayout.addView(quantityLayout)
-
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-
             params.bottomMargin = 20
-
             containerPilihanMenu.addView(itemLayout, params)
         }
     }

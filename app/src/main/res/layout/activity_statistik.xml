@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Statistik Harian"
+                android:text="Statistik Pesanan"
                 android:textColor="#FFFFFF"
                 android:textSize="25sp"
                 android:textStyle="bold"
@@ -50,7 +50,7 @@
 
         </LinearLayout>
 
-        <!-- PILIH TANGGAL -->
+        <!-- PILIH PERIODE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,12 +62,13 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pilih tanggal untuk melihat ringkasan pesanan."
+            android:text="Pilih rentang tanggal untuk melihat ringkasan pesanan."
             android:textColor="#93877A"
             android:textSize="13sp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="12dp"/>
 
+        <!-- KARTU PEMILIHAN TANGGAL -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -75,46 +76,101 @@
             android:background="#FFFFFF"
             android:padding="16dp">
 
-            <TextView
+            <!-- TANGGAL AWAL -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tanggal Statistik"
-                android:textColor="#29352F"
-                android:textSize="14sp"
-                android:textStyle="bold"/>
+                android:orientation="vertical"
+                android:background="#F5E4DA"
+                android:padding="16dp">
 
-            <Button
-                android:id="@+id/btnPilihTanggal"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:text="Pilih Tanggal"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textAllCaps="false"
-                android:backgroundTint="#A95632"
-                android:layout_marginTop="10dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="TANGGAL AWAL"
+                    android:textColor="#8F492D"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"/>
 
-            <TextView
-                android:id="@+id/tvTanggalTerpilih"
+                <TextView
+                    android:id="@+id/tvTanggalAwal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Belum dipilih"
+                    android:textColor="#29352F"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="12dp"/>
+
+                <Button
+                    android:id="@+id/btnPilihTanggalAwal"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="Pilih Tanggal Awal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#A95632"/>
+
+            </LinearLayout>
+
+            <!-- TANGGAL AKHIR -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Belum ada tanggal dipilih"
-                android:textColor="#93877A"
-                android:textSize="13sp"
-                android:gravity="center"
-                android:padding="12dp"/>
+                android:orientation="vertical"
+                android:background="#E1EAE2"
+                android:padding="16dp"
+                android:layout_marginTop="14dp">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="TANGGAL AKHIR"
+                    android:textColor="#42664B"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"/>
+
+                <TextView
+                    android:id="@+id/tvTanggalAkhir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Belum dipilih"
+                    android:textColor="#29352F"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="12dp"/>
+
+                <Button
+                    android:id="@+id/btnPilihTanggalAkhir"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="Pilih Tanggal Akhir"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#527B59"/>
+
+            </LinearLayout>
+
+            <!-- TOMBOL TAMPILKAN STATISTIK -->
             <Button
                 android:id="@+id/btnTampilkanStatistik"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="54dp"
                 android:text="Tampilkan Statistik"
                 android:textColor="#29352F"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:textAllCaps="false"
-                android:backgroundTint="#E9E1D5"/>
+                android:backgroundTint="#E9E1D5"
+                android:layout_marginTop="18dp"/>
 
         </LinearLayout>
 
@@ -138,7 +194,7 @@
             android:gravity="center"
             android:padding="10dp"/>
 
-        <!-- TOTAL PESANAN -->
+        <!-- RINGKASAN PESANAN -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

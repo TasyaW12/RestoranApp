@@ -72,56 +72,40 @@ class RiwayatPesananActivity : AppCompatActivity() {
 
     // Mengambil riwayat dari API
     private fun muatRiwayat(halamanBaru: Boolean) {
-
         if (sedangMemuat) return
-
         if (halamanBaru) {
             daftarPesanan.clear()
             sebelumBerikutnya = null
             containerRiwayat.removeAllViews()
         }
-
         sedangMemuat = true
         progressBar.visibility = View.VISIBLE
         btnRefresh.isEnabled = false
         btnBerikutnya.isEnabled = false
-
         tvPesan.text = "Memuat riwayat pesanan..."
-
         lifecycleScope.launch {
-
             try {
-
                 val response = withContext(Dispatchers.IO) {
                     RetrofitClient.apiService.getRiwayatPesanan(
                         sebelumBerikutnya
                     )
                 }
-
                 if (response.isSuccessful) {
-
                     val body = response.body()
-
                     if (body != null) {
-
                         val dataBaru = body.data
-
                         // Menghindari ID pesanan ganda
                         val idSudahAda = daftarPesanan.map {
                             it.id
                         }.toSet()
-
                         daftarPesanan.addAll(
                             dataBaru.filter {
                                 it.id !in idSudahAda
                             }
                         )
-
                         sebelumBerikutnya =
                             body.sebelumBerikutnya
-
                         tampilkanRiwayat()
-
                         if (daftarPesanan.isEmpty()) {
                             tvPesan.text =
                                 "Belum ada riwayat pesanan."
@@ -129,37 +113,28 @@ class RiwayatPesananActivity : AppCompatActivity() {
                             tvPesan.text =
                                 "${daftarPesanan.size} pesanan ditampilkan."
                         }
-
                         btnBerikutnya.visibility =
                             if (sebelumBerikutnya != null)
                                 View.VISIBLE
                             else
                                 View.GONE
-
                     } else {
                         tvPesan.text =
                             "Respons server kosong."
                     }
-
                 } else {
-
                     tvPesan.text =
                         "Gagal mengambil data: HTTP ${response.code()}"
-
                     Toast.makeText(
                         this@RiwayatPesananActivity,
                         "Gagal memuat riwayat pesanan.",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-
             } catch (e: Exception) {
-
                 tvPesan.text =
                     "Koneksi gagal: ${e.message}"
-
             } finally {
-
                 sedangMemuat = false
                 progressBar.visibility = View.GONE
                 btnRefresh.isEnabled = true
@@ -170,36 +145,29 @@ class RiwayatPesananActivity : AppCompatActivity() {
 
     // Menampilkan daftar pesanan
     private fun tampilkanRiwayat() {
-
         containerRiwayat.removeAllViews()
-
         for (pesanan in daftarPesanan) {
-
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(24, 22, 24, 22)
                 setBackgroundColor(Color.WHITE)
                 elevation = 4f
             }
-
             val tvId = TextView(this).apply {
                 text = "Pesanan #${pesanan.id}"
                 textSize = 19f
                 setTextColor(Color.rgb(23, 50, 77))
                 setTypeface(null, android.graphics.Typeface.BOLD)
             }
-
             val tvMeja = TextView(this).apply {
                 text = "Nomor Meja: ${pesanan.nomorMeja}"
                 textSize = 15f
                 setTextColor(Color.DKGRAY)
             }
-
             val tvStatus = TextView(this).apply {
                 text = "Status: ${pesanan.status.uppercase()}"
                 textSize = 15f
                 setTypeface(null, android.graphics.Typeface.BOLD)
-
                 setTextColor(
                     when (pesanan.status) {
                         "baru" -> Color.rgb(230, 145, 30)
@@ -210,13 +178,11 @@ class RiwayatPesananActivity : AppCompatActivity() {
                     }
                 )
             }
-
             val tvWaktu = TextView(this).apply {
                 text = "Dibuat: ${formatTanggal(pesanan.dibuatPada)}"
                 textSize = 13f
                 setTextColor(Color.GRAY)
             }
-
             val btnDetail = Button(this).apply {
                 text = "Lihat Detail"
 
@@ -224,37 +190,28 @@ class RiwayatPesananActivity : AppCompatActivity() {
                     lihatDetail(pesanan.id)
                 }
             }
-
             card.addView(tvId)
             card.addView(tvMeja)
             card.addView(tvStatus)
             card.addView(tvWaktu)
             card.addView(btnDetail)
-
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-
             params.bottomMargin = 18
-
             containerRiwayat.addView(card, params)
         }
     }
 
     // Mengubah timestamp UTC menjadi WIB
     private fun formatTanggal(waktu: String): String {
-
         return try {
-
             val instant = Instant.parse(waktu)
-
             val formatter = DateTimeFormatter.ofPattern(
                 "dd-MM-yyyy HH:mm"
             ).withZone(ZoneId.of("Asia/Jakarta"))
-
             formatter.format(instant) + " WIB"
-
         } catch (e: Exception) {
             waktu
         }
@@ -264,37 +221,27 @@ class RiwayatPesananActivity : AppCompatActivity() {
 
 
     private fun lihatDetail(id: String) {
-
         lifecycleScope.launch {
-
             try {
-
                 val response = withContext(Dispatchers.IO) {
                     RetrofitClient.apiService.getDetailPesanan(id)
                 }
-
                 if (response.isSuccessful) {
-
                     val detail = response.body()?.data
-
                     if (detail != null) {
-
                         val rupiah = java.text.NumberFormat
                             .getCurrencyInstance(java.util.Locale("id", "ID"))
-
                         // WARNA TEMA
                         val hijau = Color.parseColor("#29352F")
                         val cream = Color.parseColor("#F8F6F1")
                         val terracotta = Color.parseColor("#A95632")
                         val abu = Color.parseColor("#93877A")
-
                         // KONTEN DIALOG
                         val content = LinearLayout(this@RiwayatPesananActivity).apply {
                             orientation = LinearLayout.VERTICAL
                             setPadding(dp(20), dp(18), dp(20), dp(18))
                             setBackgroundColor(Color.WHITE)
                         }
-
                         // JUDUL
                         val tvJudul = TextView(this@RiwayatPesananActivity).apply {
                             text = "Pesanan #${detail.id}"
@@ -302,15 +249,12 @@ class RiwayatPesananActivity : AppCompatActivity() {
                             setTextColor(hijau)
                             setTypeface(null, Typeface.BOLD)
                         }
-
                         content.addView(tvJudul)
-
                         // INFORMASI PESANAN
                         val info = LinearLayout(this@RiwayatPesananActivity).apply {
                             orientation = LinearLayout.VERTICAL
                             setPadding(0, dp(14), 0, dp(14))
                         }
-
                         fun tambahInfo(label: String, nilai: String) {
                             val tv = TextView(this@RiwayatPesananActivity).apply {
                                 text = "$label: $nilai"
