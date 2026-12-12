@@ -35,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     // Format mata uang Rupiah
     private val formatRupiah =
         NumberFormat.getCurrencyInstance(Locale("id", "ID"))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)

@@ -51,7 +51,6 @@ class PesananBaruActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pesanan_baru)
-
         etNomorMeja = findViewById(R.id.etNomorMeja)
         containerPilihanMenu =
             findViewById(R.id.containerPilihanMenu)
@@ -60,15 +59,12 @@ class PesananBaruActivity : AppCompatActivity() {
         progressMenu = findViewById(R.id.progressMenu)
         btnKirimPesanan = findViewById(R.id.btnKirimPesanan)
         btnKembaliMenu = findViewById(R.id.btnKembaliMenu)
-
         btnKembaliMenu.setOnClickListener {
             finish()
         }
-
         btnKirimPesanan.setOnClickListener {
             kirimPesanan()
         }
-
         muatMenu()
     }
 
