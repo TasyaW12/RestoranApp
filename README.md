@@ -1,5 +1,10 @@
 # RESTORAN APP
 
+## Anggota Kelompok
+1. Maria Anastasya Ruli Wangge (235314110)
+2. Fatma Hermione (235314190)
+
+
 ## Deskripsi Proyek
 
 RESTORAN APP merupakan aplikasi berbasis Android yang dikembangkan untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Pemrograman Perangkat Bergerak.
